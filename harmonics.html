@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f2efe6"><title>天体观测台 · 音程绘图室 — Luv Notes</title><link rel="stylesheet" href="assets/observatory.css"></head>
+<body><main id="sky" data-scene="0">
+<canvas id="field" tabindex="0" aria-label="互动星图：左右方向键调相位，上下方向键调倾角，加减键缩放">音程天体图，请使用支持 Canvas 的浏览器。</canvas>
+<header class="mast hud"><a href="index.html" aria-label="返回笔记首页">✴ <span>Luv Notes</span></a><span class="mast-caption">CELESTIAL OBSERVATORY</span><button id="focus" aria-pressed="false">隐去界面 <kbd>H</kbd></button></header>
+<nav class="hud orbit-index" id="orbit-index" aria-label="星轨音程索引"></nav>
+<article class="folio hud"><div class="rubric"><span class="lamp"></span> 观测手记 <i></i> PLATE <span id="serial">01</span> / 03</div><h1 id="latin">Helios.</h1><h2 id="name">日冕共鸣</h2><p id="description">两道反向运行的轨迹，在恒星边缘织出一圈光。</p><div class="readout"><span>INTERVAL</span><strong id="interval-label">3 : 2</strong><small id="interval-name">纯五度</small></div></article>
+<div class="bottom hud"><div class="catalog"><span class="rubric">观测对象 / CATALOGUE</span><div id="scenes" role="group" aria-label="观测对象"><button aria-pressed="true" data-index="0"><i>01</i> 日冕</button><button aria-pressed="false" data-index="1"><i>02</i> 双星</button><button aria-pressed="false" data-index="2"><i>03</i> 星环</button></div></div>
+<div class="tools"><button id="orbit" aria-pressed="false">▷ 推演轨道</button><button id="panel-toggle" aria-controls="panel" aria-expanded="false">☷ 调校</button></div></div>
+<aside id="panel" hidden aria-label="观测调校"><div class="panel-heading"><span class="rubric">INSTRUMENTS / 观测调校</span><button id="close" aria-label="关闭调校">×</button></div>
+<label>音程<select id="ratio"><option>3 : 2 · 纯五度</option><option>4 : 3 · 纯四度</option><option>2 : 1 · 纯八度</option><option>9 : 8 · 全音</option></select></label>
+<label for="phase">相位 <output id="phase-out"></output></label><input id="phase" type="range" min="0" max="359">
+<label for="tilt">倾角 <output id="tilt-out"></output></label><input id="tilt" type="range" min="-60" max="60">
+<label for="zoom">观测倍率 <output id="zoom-out"></output></label><input id="zoom" type="range" min="55" max="200">
+<label for="density">线密度 <output id="density-out"></output></label><input id="density" type="range" min="50" max="420">
+<label for="progress">绘制进度 <output id="progress-out"></output></label><input id="progress" type="range" min="0" max="100">
+<div class="actions"><button id="draw">逐线重绘</button><button id="reset">复位</button></div></aside>
+<footer class="hint hud"><span>拖动 · 转动星图</span><span>滚轮 / 双指 · 缩放</span><span>双击 · 复位视角</span></footer>
+<button id="restore" hidden>显示界面 <kbd>H</kbd></button></main><script type="module" src="assets/observatory.js"></script></body></html>

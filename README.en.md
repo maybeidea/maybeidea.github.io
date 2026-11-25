@@ -6,7 +6,8 @@ A quiet, dual-theme static blog. Markdown in, KaTeX out, no build step.
 
 ```
 luvsic-blog/
-├── index.html              # Home — hero + category filter + post grid
+├── index.html              # Interactive interval plate and filterable notebook index
+├── harmonics.html          # Full-viewport paper observatory; inherits interval and phase
 ├── post.html               # Article page (reads ?slug= from URL)
 ├── about.html              # About page
 │
@@ -97,8 +98,7 @@ No build step. No Node dependency at deploy time.
    - `slug` (required) — URL segment, used in `post.html?slug=…`
    - `file` (required) — filename inside `posts/`
    - `category` (required) — must match an id in `config.json → categories`
-   - `excerpt` — shown in the card
-   - `featuredFormula` — optional KaTeX shown in the card
+   - `excerpt`, `featuredFormula` — optional metadata not displayed in the paper index
    - `readingTime` — integer minutes
    - `tags` — array of strings
 
@@ -119,8 +119,8 @@ Categories are defined once in `config.json`:
 - `name` — shown on pills and chips
 - `accent` — either `"accent"` (blue-gray/orange) or `"amber"` (warm amber)
 
-The home-page filter bar is generated automatically from this list, with
-per-category post counts.
+The index lists categories with published posts and uses their configured names.
+Share the filtered view with `?category=category-id`.
 
 ## Markdown features supported
 

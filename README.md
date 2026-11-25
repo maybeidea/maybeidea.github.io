@@ -8,7 +8,8 @@
 
 ```
 luvsic-blog/
-├── index.html              # 首页 — 主视觉 + 分类筛选 + 文章网格
+├── index.html              # 首页 — 互动音程图版 + 可筛选笔记目录
+├── harmonics.html          # 全屏纸本天体观测台，继承首页所选音程和相位
 ├── post.html               # 文章页（通过 ?slug= 读取 URL）
 ├── about.html              # 关于页面
 │
@@ -95,8 +96,7 @@ php -S localhost:8000
    - `slug`（必填）— URL 路径，用于 `post.html?slug=…`
    - `file`（必填）— `posts/` 目录下的文件名
    - `category`（必填）— 必须匹配 `config.json → categories` 中的某个 id
-   - `excerpt` — 文章卡片上显示的摘要
-   - `featuredFormula` — 卡片中展示的 KaTeX 公式（可选）
+   - `excerpt`、`featuredFormula` — 可选元数据，纸本目录不展示
    - `readingTime` — 预计阅读时间（整数分钟）
    - `tags` — 标签数组
 
@@ -117,7 +117,7 @@ php -S localhost:8000
 - `name` — 分类筛选栏中显示的名称
 - `accent` — 颜色主题，可选 `"accent"`（蓝灰/橙色）或 `"amber"`（暖琥珀色）
 
-首页的分类筛选栏会根据此列表自动生成，并显示每个分类下的文章数。
+首页只列出已有文章的分类；名称优先取自配置，筛选状态可用 `?category=分类ID` 分享。
 
 ## 支持的 Markdown 特性
 
