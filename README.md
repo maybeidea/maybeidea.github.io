@@ -1,5 +1,7 @@
 # Luv(sic) Notes — 个人博客
 
+互动观测台入口：/harmonics.html
+
 一个安静的双主题静态博客。Markdown 写作，KaTeX 渲染，无需构建。
 
 [English version](README.en.md)
